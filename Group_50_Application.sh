@@ -145,16 +145,31 @@ main() {
         exit 0
     fi
 
-    get_task_choice
-    # echo $TASK
+    while true; do
+         get_task_choice
+         # echo $TASK
 
-    if [ "$TASK" = "H" ] || [ "$TASK" = "h" ]; then
-        hexagonal_numbers
-    elif [ "$TASK" = "S" ] || [ "$TASK" = "s" ]; then
-        square_numbers
-    elif [ "$TASK" = "Q" ] || [ "$TASK" = "q" ]; then
-        quadratic_sequence
-    fi
+        if [ "$TASK" = "H" ] || [ "$TASK" = "h" ]; then
+            hexagonal_numbers
+        elif [ "$TASK" = "S" ] || [ "$TASK" = "s" ]; then
+            square_numbers
+        elif [ "$TASK" = "Q" ] || [ "$TASK" = "q" ]; then
+            quadratic_sequence
+        fi
+
+        echo " "
+        read -p 'Would you like to continue to with another task? Y/N: ' continue_task
+        if [ "$continue_task" = "Y" ] || [ "$continue_task" = "y" ]; then
+            echo " "
+            echo "Select another task"
+            continue
+        elif [ "$continue_task" = "N" ] || [ "$continue_task" = "n" ]; then
+            exit 0
+        else
+            echo "Invalid response"
+            exit 1
+        fi
+    done
 }
 
 main
