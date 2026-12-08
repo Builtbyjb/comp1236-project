@@ -13,6 +13,8 @@ is_even() {
 hexagonal_numbers() {
     # Task 1: Hexagonal Numbers are those denumerating a collection of objects which can be arranged in the form of a regular hexagon.
     echo " "
+    echo "Hexagonal Numbers"
+    echo " "
     echo "Specify range"
 
     read -p 'Start: ' start
@@ -50,8 +52,13 @@ hexagonal_numbers() {
 }
 
 square_numbers() {
+    echo " "
+    echo "Quadratic Sequence"
+    echo " "
+
     echo "Calculating square numbers"
 }
+
 quadratic_sequence() {
     echo " "
     echo "Quadratic Sequence"
@@ -219,16 +226,10 @@ main() {
          # echo $TASK
 
         if [ "$TASK" = "H" ] || [ "$TASK" = "h" ]; then
-            echo " "
-            echo "Hexagonal Numbers"
             hexagonal_numbers
         elif [ "$TASK" = "S" ] || [ "$TASK" = "s" ]; then
-            echo " "
-            echo "Square Numbers"
             square_numbers
         elif [ "$TASK" = "Q" ] || [ "$TASK" = "q" ]; then
-            echo " "
-            echo "Quadratic Sequence"
             quadratic_sequence
         fi
 
