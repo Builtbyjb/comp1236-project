@@ -1,6 +1,51 @@
 
+is_even() {
+   local num=$1
+   if [ $((num % 2)) -eq 0 ]; then
+       # 0 = true
+       return 0
+   else
+       # 1 = false
+       return 1
+   fi
+}
+
 hexagonal_numbers() {
-    echo "Calculating hexagonal numbers"
+    # Hexagonal Numbers are those denumerating a collection of objects which can be arranged in the form of a regular hexagon.
+    echo " "
+    echo "Specify range"
+
+    read -p 'Start: ' start
+    read -p 'End: ' end
+
+    echo " "
+
+    local count_odd=0
+    local count_even=0
+    local sum_odd=0
+    local sum_even=0
+
+    for i in $(seq $start $end); do
+        local hex=$((i*(((4*i)-2)/2)))
+        is_even $hex
+        local even=$?
+
+        if [ $even -eq 0 ]; then
+            ((count_even+=1))
+            ((sum_even+=hex))
+            echo "Even: $hex"
+        else
+            ((count_odd+=1))
+            ((sum_odd+=hex))
+            echo "Odd: $hex"
+        fi
+    done
+
+    echo " "
+    echo "Total number of odd hexagonal numbers: $count_odd"
+    echo "Total number of even hexagonal numbers: $count_even"
+    echo "Sum of all odd hexagonal numbers: $sum_odd"
+    echo "Sum of all even hexagonal numbers: $sum_even"
 }
 
 square_numbers() {

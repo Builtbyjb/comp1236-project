@@ -48,19 +48,19 @@ def quadratic_sequence():
 
 def display_task_choices():
     print(
-        """
+    """
 
-        Usage:
-            Task choices (Input a letter to choose a task)
-            H, h    - Calculate hexagonal numbers
-            S, s    - Calculate square numbers
-            Q, q    - Calculate quadratic sequences
+    Usage:
+        Task choices (Input a letter to choose a task)
+        H, h    - Calculate hexagonal numbers
+        S, s    - Calculate square numbers
+        Q, q    - Calculate quadratic sequences
 
-            exit    - Quit the application
+        exit    - Quit the application
 
-        press CTRL + C to exit
+    press CTRL + C to exit
 
-        """
+    """
     )
 
 def get_task_choice() -> str:
