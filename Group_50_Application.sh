@@ -53,7 +53,7 @@ hexagonal_numbers() {
 
 square_numbers() {
     echo " "
-    echo "Quadratic Sequence"
+    echo "Square Numbers"
     echo " "
 
     echo "Calculating square numbers"
