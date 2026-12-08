@@ -52,9 +52,78 @@ hexagonal_numbers() {
 square_numbers() {
     echo "Calculating square numbers"
 }
-
 quadratic_sequence() {
-    echo "Calculating quadratic sequence"
+    echo " "
+    echo "Quadratic Sequence"
+    echo " "
+
+    read -p 'Enter a: ' a
+    read -p 'Enter b: ' b
+    read -p 'Enter c: ' c
+    read -p 'Enter starting position (n1): ' n1
+    read -p 'Enter ending position (n2): ' n2
+    read -p 'Enter positive integer x: ' x
+
+    local n=$n1
+    local sum=0
+    local prime_count=0
+    local first=0
+    local last=0
+
+    echo " "
+    echo "Sequence:"
+
+    while [ $n -le $n2 ]; do
+        local term=$((a*n*n + b*n + c))
+
+        echo "Position $n: $term"
+
+        if [ $n -eq $n1 ]; then
+            first=$term
+        fi
+
+        last=$term
+        sum=$((sum + term))
+
+        if [ $term -lt 2 ]; then
+            echo "$term is not prime"
+        else
+            local d=2
+            local prime=1
+
+            while [ $d -lt $term ]; do
+                if [ $((term % d)) -eq 0 ]; then
+                    prime=0
+                    break
+                fi
+
+                d=$((d + 1))
+            done
+
+            if [ $prime -eq 1 ]; then
+                echo "$term is prime"
+                prime_count=$((prime_count + 1))
+            else
+                echo "$term is not prime"
+            fi
+        fi
+
+        n=$((n + 1))
+    done
+
+    echo " "
+    echo "Sum of all terms: $sum"
+    echo "Number of prime terms: $prime_count"
+
+    local product=$((first * last))
+
+    echo "Product of first and last terms: $product"
+
+    if [ $((product % x)) -eq 0 ]; then
+        echo "$product is a multiple of $x"
+    else
+        echo "$product is not a multiple of $x"
+    fi
 }
 
 display_task_choices() {
