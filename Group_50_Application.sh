@@ -1,4 +1,3 @@
-TASK=""
 
 hexagonal_numbers() {
     echo "Calculating hexagonal numbers"
@@ -41,6 +40,7 @@ validate_task() {
     return 1
 }
 
+TASK=""
 get_task_choice() {
     display_task_choices
 

@@ -1,7 +1,41 @@
 import sys
 
-def hexagonal_numbers():
-    print("Calculating hexagonal numbers")
+
+def isEven(num: int) -> bool:
+    return (num % 2) == 0
+
+def hexagonal_numbers() -> None:
+    """
+    Hexagonal Numbers are those denumerating a collection of objects which can be arranged in the form of a regular hexagon.
+    """
+
+    print(" ")
+    print("Specify range")
+    start = int(input("Start: "))
+    end = int(input("End: "))
+    print(" ")
+
+    count_odd = 0
+    count_even = 0
+    sum_odd = 0
+    sum_even = 0
+
+    for n in range(start, end+1):
+        hex = int(n * (((4*n) - 2) / 2))
+        if isEven(hex):
+            count_even+=1
+            sum_even += hex
+            print("Even: ", hex)
+        else:
+            count_odd+=1
+            sum_odd += hex
+            print("Odd: ", hex)
+
+    print(" ")
+    print("Total number of odd hexagonal numbers: ", count_odd)
+    print("Total number of even hexagonal numbers: ", count_even)
+    print("Sum of all odd hexagonal numbers: ", sum_odd)
+    print("Sum of all even hexagonal numbers: ", sum_even)
 
 
 def square_numbers():
@@ -20,7 +54,7 @@ def display_task_choices():
             Task choices (Input a letter to choose a task)
             H, h    - Calculate hexagonal numbers
             S, s    - Calculate square numbers
-            Q, q    - Calcuate qudratic sequences
+            Q, q    - Calculate quadratic sequences
 
             exit    - Quit the application
 
