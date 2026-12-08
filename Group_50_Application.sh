@@ -11,7 +11,7 @@ is_even() {
 }
 
 hexagonal_numbers() {
-    # Hexagonal Numbers are those denumerating a collection of objects which can be arranged in the form of a regular hexagon.
+    # Task 1: Hexagonal Numbers are those denumerating a collection of objects which can be arranged in the form of a regular hexagon.
     echo " "
     echo "Specify range"
 
@@ -27,6 +27,7 @@ hexagonal_numbers() {
 
     for i in $(seq $start $end); do
         local hex=$((i*(((4*i)-2)/2)))
+
         is_even $hex
         local even=$?
 
