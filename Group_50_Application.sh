@@ -158,7 +158,7 @@ main() {
         fi
 
         echo " "
-        read -p 'Would you like to continue to with another task? Y/N: ' continue_task
+        read -p 'Would you like to continue with another task? Y/N: ' continue_task
         if [ "$continue_task" = "Y" ] || [ "$continue_task" = "y" ]; then
             echo " "
             echo "Select another task"
