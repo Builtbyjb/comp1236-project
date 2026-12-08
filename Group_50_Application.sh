@@ -150,10 +150,16 @@ main() {
          # echo $TASK
 
         if [ "$TASK" = "H" ] || [ "$TASK" = "h" ]; then
+            echo " "
+            echo "Hexagonal Numbers"
             hexagonal_numbers
         elif [ "$TASK" = "S" ] || [ "$TASK" = "s" ]; then
+            echo " "
+            echo "Square Numbers"
             square_numbers
         elif [ "$TASK" = "Q" ] || [ "$TASK" = "q" ]; then
+            echo " "
+            echo "Quadratic Sequence"
             quadratic_sequence
         fi
 
