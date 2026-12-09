@@ -155,17 +155,34 @@ square_numbers() {
     echo "Total numbers found: $sum_count"
 }
 
-quadratic_sequence() {
+Quadratic_sequence() {
     echo " "
     echo "Quadratic Sequence"
     echo " "
 
-    read -p 'Enter a: ' a
-    read -p 'Enter b: ' b
-    read -p 'Enter c: ' c
-    read -p 'Enter starting position (n1): ' n1
-    read -p 'Enter ending position (n2): ' n2
-    read -p 'Enter positive integer x: ' x
+    read_nonnegative_integer 'Enter a: '
+    local a=$NUMBER
+    read_nonnegative_integer 'Enter b: '
+    local b=$NUMBER
+    read_nonnegative_integer 'Enter c: '
+    local c=$NUMBER
+
+    read_positive_integer 'Enter starting position (n1): '
+    local n1=$NUMBER
+
+    while true; do
+        read_positive_integer 'Enter ending position (n2): '
+        local n2=$NUMBER
+
+        if [ $n2 -ge $n1 ]; then
+            break
+        fi
+
+        echo "Invalid range. Please enter an ending position greater than or equal to $n1."
+    done
+
+    read_positive_integer 'Enter positive integer x: '
+    local x=$NUMBER
 
     local n=$n1
     local sum=0
@@ -200,18 +217,18 @@ quadratic_sequence() {
                     break
                 fi
 
-                d=$((d + 1))
+                ((d+=1))
             done
 
             if [ $prime -eq 1 ]; then
                 echo "$term is prime"
-                prime_count=$((prime_count + 1))
+                ((prime_count+=1))
             else
                 echo "$term is not prime"
             fi
         fi
 
-        n=$((n + 1))
+        ((n+=1))
     done
 
     echo " "
@@ -289,7 +306,7 @@ verify() {
     local password="k99"
     local password_attempts=0
 
-    while [ $max_attempts -ge $password_attempts ]; do
+    while [ $password_attempts -lt $max_attempts ]; do
         read -p 'Enter Password: ' pswd
         ((password_attempts+=1))
 
@@ -309,17 +326,18 @@ verify() {
     done
 }
 
+
 main() {
     verify
     local is_verified=$?
+
     if [ $is_verified -eq 1 ]; then
         echo "User verification failed"
         exit 0
     fi
 
     while true; do
-         get_task_choice
-         # echo $TASK
+        get_task_choice
 
         if [ "$TASK" = "H" ] || [ "$TASK" = "h" ]; then
             hexagonal_numbers
@@ -329,18 +347,20 @@ main() {
             quadratic_sequence
         fi
 
-        echo " "
-        read -p 'Would you like to continue with another task? Y/N: ' continue_task
-        if [ "$continue_task" = "Y" ] || [ "$continue_task" = "y" ]; then
+        while true; do
             echo " "
-            echo "Select another task"
-            continue
-        elif [ "$continue_task" = "N" ] || [ "$continue_task" = "n" ]; then
-            exit 0
-        else
-            echo "Invalid response"
-            exit 1
-        fi
+            read -p 'Would you like to continue with another task? Y/N: ' continue_task
+
+            if [ "$continue_task" = "Y" ] || [ "$continue_task" = "y" ]; then
+                echo " "
+                echo "Select another task"
+                break
+            elif [ "$continue_task" = "N" ] || [ "$continue_task" = "n" ]; then
+                exit 0
+            else
+                echo "Invalid response, Try again"
+            fi
+        done
     done
 }
 
