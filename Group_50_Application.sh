@@ -51,12 +51,108 @@ hexagonal_numbers() {
     echo "Sum of all even hexagonal numbers: $sum_even"
 }
 
+# Checks that an input is a positive whole number (1, 2, 3 ...)
+# The test fails for letters, decimals and empty input, so those return false too
+is_positive_integer() {
+    if [ "$1" -gt 0 ] 2>/dev/null; then
+        # 0 = true
+        return 0
+    else
+        # 1 = false
+        return 1
+    fi
+}
+
+# Keeps asking the user until a positive whole number is entered
+NUMBER=0
+read_positive_integer() {
+    local prompt=$1
+
+    while true; do
+        read -p "$prompt" input
+
+        is_positive_integer $input
+        local is_valid=$?
+
+        if [ $is_valid -eq 0 ]; then
+            NUMBER=$input
+            return 0
+        fi
+
+        echo "Invalid input. Please enter a positive whole number."
+    done
+}
+
 square_numbers() {
+    # Task 2: Square numbers in odd positions, and sums of two consecutive square numbers
     echo " "
     echo "Square Numbers"
     echo " "
 
-    echo "Calculating square numbers"
+    read_positive_integer 'Enter starting position: '
+    local start=$NUMBER
+    read_positive_integer 'How many square numbers to print: '
+    local how_many=$NUMBER
+    read_positive_integer 'Enter positive integer x: '
+    local x=$NUMBER
+    read_positive_integer 'Enter maximum value for sums of consecutive squares: '
+    local max=$NUMBER
+
+    
+    local position=$start
+
+    # Only odd positions are printed, so an even start moves to the next position
+    is_even $position
+    local even=$?
+    if [ $even -eq 0 ]; then
+        ((position+=1))
+        echo " "
+        echo "Position $start is even, starting from position $position"
+    fi
+
+    echo " "
+    echo "Square numbers in odd positions:"
+
+    local printed=0
+    local factor_count=0
+
+    while [ $printed -lt $how_many ]; do
+        local square=$((position * position))
+
+        if [ $((x % square)) -eq 0 ]; then
+            echo "Position $position: $square is a factor of $x"
+            ((factor_count+=1))
+        else
+            echo "Position $position: $square is not a factor of $x"
+        fi
+
+        ((position+=2))
+        ((printed+=1))
+    done
+
+    echo " "
+    echo "Total square numbers that are factors of $x: $factor_count"
+
+    # Part 2: numbers that are the sum of two consecutive square numbers
+    echo " "
+    echo "Sums of two consecutive square numbers up to $max:"
+
+    local n=1
+    local sum_count=0
+    local next=$((n + 1))
+    local sum=$((n * n + next * next))
+
+    while [ $sum -le $max ]; do
+        echo "$sum = $((n * n)) + $((next * next))  (square number $n + square number $next)"
+        ((sum_count+=1))
+
+        ((n+=1))
+        next=$((n + 1))
+        sum=$((n * n + next * next))
+    done
+
+    echo " "
+    echo "Total numbers found: $sum_count"
 }
 
 quadratic_sequence() {
