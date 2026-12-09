@@ -284,30 +284,31 @@ get_task_choice() {
     done
 }
 
+
 verify() {
     local max_attempts=3
     local password="k99"
     local password_attempts=0
 
-    while [ $max_attempts -ge $password_attempts ]; do
+    while [ $password_attempts -lt $max_attempts ]; do
         read -p 'Enter Password: ' pswd
         ((password_attempts+=1))
 
         if [ "$pswd" = "$password" ]; then
-            # 0 = true
             return 0
         else
             if [ $password_attempts -eq 2 ]; then
                 echo "You have only one attempt left"
-                continue
             elif [ $password_attempts -eq 3 ]; then
                 echo "You are out of attempts"
-                # 1 = false
                 return 1
             fi
         fi
     done
+
+    return 1
 }
+
 
 main() {
     verify
