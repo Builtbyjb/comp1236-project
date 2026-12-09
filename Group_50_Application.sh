@@ -22,6 +22,18 @@ hexagonal_numbers() {
 
     echo " "
 
+    #  Check negative range
+    if [ $start -lt 0 ] || [ $end -lt 0 ]; then
+        echo "The ranges cannot be negative"
+        return
+    fi
+
+    # Check end range is greater than start range"
+    if [ $start -gt $end ]; then
+        echo "The start range cannot be greater than the end range"
+        return
+    fi
+
     local count_odd=0
     local count_even=0
     local sum_odd=0
