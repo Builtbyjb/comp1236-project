@@ -102,7 +102,7 @@ square_numbers() {
     local position=$start
 
     # Only odd positions are printed, so an even start moves to the next position
-    is_even $position
+    is_even "$position"
     local even=$?
     if [ $even -eq 0 ]; then
         ((position+=1))
@@ -142,7 +142,7 @@ square_numbers() {
     local next=$((n + 1))
     local sum=$((n * n + next * next))
 
-    while [ $sum -le $max ]; do
+    while [ "$sum" -le "$max" ]; do
         echo "$sum = $((n * n)) + $((next * next))  (square number $n + square number $next)"
         ((sum_count+=1))
 
@@ -154,18 +154,60 @@ square_numbers() {
     echo " "
     echo "Total numbers found: $sum_count"
 }
+is_nonnegative_integer() {
+    if [ "$1" -ge 0 ]; 
+    then
+        return 0
+    else
+        return 1
+    fi
+}
+
+read_nonnegative_integer() {
+    local prompt=$1
+
+    while true; do
+        read -p "$prompt" input
+
+        if is_nonnegative_integer "$input"; then
+            NUMBER=$input
+            return 0
+        fi
+
+        echo "Invalid input. Please enter a non-negative whole number."
+    done
+}
 
 quadratic_sequence() {
     echo " "
     echo "Quadratic Sequence"
     echo " "
 
-    read -p 'Enter a: ' a
-    read -p 'Enter b: ' b
-    read -p 'Enter c: ' c
-    read -p 'Enter starting position (n1): ' n1
-    read -p 'Enter ending position (n2): ' n2
-    read -p 'Enter positive integer x: ' x
+    read_nonnegative_integer 'Enter a: '
+    local a=$NUMBER
+
+    read_nonnegative_integer 'Enter b: '
+    local b=$NUMBER
+
+    read_nonnegative_integer 'Enter c: '
+    local c=$NUMBER
+
+    read_positive_integer 'Enter starting position (n1): '
+    local n1=$NUMBER
+
+    while true; do
+        read_positive_integer 'Enter ending position (n2): '
+        local n2=$NUMBER
+
+        if [ "$n2" -ge "$n1" ]; then
+            break
+        fi
+
+        echo "Invalid range. Please enter an ending position greater than or equal to $n1."
+    done
+
+    read_positive_integer 'Enter positive integer x: '
+    local x=$NUMBER
 
     local n=$n1
     local sum=0
@@ -176,25 +218,25 @@ quadratic_sequence() {
     echo " "
     echo "Sequence:"
 
-    while [ $n -le $n2 ]; do
+    while [ "$n" -le "$n2" ]; do
         local term=$((a*n*n + b*n + c))
 
         echo "Position $n: $term"
 
-        if [ $n -eq $n1 ]; then
+        if [ "$n" -eq "$n1" ]; then
             first=$term
         fi
 
         last=$term
         sum=$((sum + term))
 
-        if [ $term -lt 2 ]; then
+        if [ "$term" -lt 2 ]; then
             echo "$term is not prime"
         else
             local d=2
             local prime=1
 
-            while [ $d -lt $term ]; do
+            while [ "$d" -lt "$term" ]; do
                 if [ $((term % d)) -eq 0 ]; then
                     prime=0
                     break
@@ -203,7 +245,7 @@ quadratic_sequence() {
                 d=$((d + 1))
             done
 
-            if [ $prime -eq 1 ]; then
+            if [ "$prime" -eq 1 ]; then
                 echo "$term is prime"
                 prime_count=$((prime_count + 1))
             else
@@ -269,7 +311,7 @@ get_task_choice() {
             exit 0
         fi
 
-        validate_task $task
+        validate_task "$task"
         local is_valid=$?
 
         if [ $is_valid -eq 1 ]; then
@@ -289,7 +331,7 @@ verify() {
     local password="k99"
     local password_attempts=0
 
-    while [ $max_attempts -ge $password_attempts ]; do
+    while [ "$password_attempts" -lt "$max_attempts" ]; do
         read -p 'Enter Password: ' pswd
         ((password_attempts+=1))
 
@@ -297,10 +339,9 @@ verify() {
             # 0 = true
             return 0
         else
-            if [ $password_attempts -eq 2 ]; then
+            if [ "$password_attempts" -eq 2 ]; then
                 echo "You have only one attempt left"
-                continue
-            elif [ $password_attempts -eq 3 ]; then
+            elif [ "$password_attempts" -eq 3 ]; then
                 echo "You are out of attempts"
                 # 1 = false
                 return 1
@@ -312,14 +353,14 @@ verify() {
 main() {
     verify
     local is_verified=$?
-    if [ $is_verified -eq 1 ]; then
+
+    if [ "$is_verified" -eq 1 ]; then
         echo "User verification failed"
         exit 0
     fi
 
     while true; do
-         get_task_choice
-         # echo $TASK
+        get_task_choice
 
         if [ "$TASK" = "H" ] || [ "$TASK" = "h" ]; then
             hexagonal_numbers
@@ -329,18 +370,22 @@ main() {
             quadratic_sequence
         fi
 
-        echo " "
-        read -p 'Would you like to continue with another task? Y/N: ' continue_task
-        if [ "$continue_task" = "Y" ] || [ "$continue_task" = "y" ]; then
+        while true; do
             echo " "
-            echo "Select another task"
-            continue
-        elif [ "$continue_task" = "N" ] || [ "$continue_task" = "n" ]; then
-            exit 0
-        else
-            echo "Invalid response"
-            exit 1
-        fi
+            read -p 'Would you like to continue with another task? Y/N: ' continue_task
+
+            if [ "$continue_task" = "Y" ] || [ "$continue_task" = "y" ]; then
+                echo " "
+                echo "Select another task"
+                break
+
+            elif [ "$continue_task" = "N" ] || [ "$continue_task" = "n" ]; then
+                exit 0
+
+            else
+                echo "Invalid response. Please enter Y or N."
+            fi
+        done
     done
 }
 
