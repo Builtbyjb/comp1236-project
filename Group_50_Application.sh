@@ -2,12 +2,28 @@
 is_even() {
    local num=$1
    if [ $((num % 2)) -eq 0 ]; then
-       # 0 = true
-       return 0
+       return 0 # true
    else
-       # 1 = false
-       return 1
+       return 1 # false
    fi
+}
+
+is_hexagonal_number() {
+    local num=$1
+
+    local nth_hex=1
+
+    # Calculates all the hexagonal numbers up to the number (num)
+    # and checks if an hexagonal number is equal to number (num)
+    while [ $((nth_hex*(2*nth_hex - 1))) -le $num ]; do
+        if [ $((nth_hex*(2*nth_hex - 1))) -eq $num ]; then
+            return 0 # true
+        fi
+
+        ((nth_hex++))
+    done
+
+    return 1 # false
 }
 
 hexagonal_numbers() {
@@ -17,43 +33,49 @@ hexagonal_numbers() {
     echo " "
     echo "Specify range"
 
-    read -p 'Start: ' start
-    read -p 'End: ' end
+    read -p 'Start: ' first
+    read -p 'End: ' last
 
     echo " "
 
     #  Check negative range
-    if [ $start -lt 0 ] || [ $end -lt 0 ]; then
+    if [ $first -lt 0 ] || [ $last -lt 0 ]; then
         echo "The ranges cannot be negative"
         return
     fi
 
     # Check end range is greater than start range"
-    if [ $start -gt $end ]; then
+    if [ $first -gt $last ]; then
         echo "The start range cannot be greater than the end range"
         return
     fi
 
+    local start=$((first+1))
     local count_odd=0
     local count_even=0
     local sum_odd=0
     local sum_even=0
 
-    for i in $(seq $start $end); do
-        local hex=$((i*(((4*i)-2)/2)))
+    while [ $start -lt $last ]; do
+        is_hexagonal_number $start
+        local is_hex=$?
 
-        is_even $hex
-        local even=$?
+        if [ $is_hex -eq 0 ]; then
+            is_even $start
+            local even=$?
 
-        if [ $even -eq 0 ]; then
-            ((count_even+=1))
-            ((sum_even+=hex))
-            echo "Even: $hex"
-        else
-            ((count_odd+=1))
-            ((sum_odd+=hex))
-            echo "Odd: $hex"
+            if [ $even -eq 0 ]; then
+                ((count_even+=1))
+                ((sum_even+=start))
+                echo "Even: $start"
+            else
+                ((count_odd+=1))
+                ((sum_odd+=start))
+                echo "Odd:  $start"
+            fi
         fi
+
+        ((start+=1))
     done
 
     echo " "
@@ -67,11 +89,9 @@ hexagonal_numbers() {
 # The test fails for letters, decimals and empty input, so those return false too
 is_positive_integer() {
     if [ "$1" -gt 0 ] 2>/dev/null; then
-        # 0 = true
-        return 0
+        return 0 # true
     else
-        # 1 = false
-        return 1
+        return 1 # false
     fi
 }
 
@@ -110,7 +130,7 @@ square_numbers() {
     read_positive_integer 'Enter maximum value for sums of consecutive squares: '
     local max=$NUMBER
 
-    
+
     local position=$start
 
     # Only odd positions are printed, so an even start moves to the next position
@@ -145,7 +165,7 @@ square_numbers() {
     echo " "
     echo "Total square numbers that are factors of $x: $factor_count"
 
-    # Part 2: numbers that are the sum of two consecutive square numbers
+    # numbers that are the sum of two consecutive square numbers
     echo " "
     echo "Sums of two consecutive square numbers up to $max:"
 
@@ -261,13 +281,11 @@ validate_task() {
 
     for i in "${TASK_CHOICES[@]}"; do
         if [ "$task" = "$i" ]; then
-            # 0 = true
-            return 0
+            return 0 # true
         fi
     done
 
-    # 1 = false
-    return 1
+    return 1 # false
 }
 
 TASK=""
@@ -306,16 +324,14 @@ verify() {
         ((password_attempts+=1))
 
         if [ "$pswd" = "$password" ]; then
-            # 0 = true
-            return 0
+            return 0 # true
         else
             if [ $password_attempts -eq 2 ]; then
                 echo "You have only one attempt left"
                 continue
             elif [ $password_attempts -eq 3 ]; then
                 echo "You are out of attempts"
-                # 1 = false
-                return 1
+                return 1 # false
             fi
         fi
     done
@@ -331,7 +347,6 @@ main() {
 
     while true; do
          get_task_choice
-         # echo $TASK
 
         if [ "$TASK" = "H" ] || [ "$TASK" = "h" ]; then
             hexagonal_numbers
