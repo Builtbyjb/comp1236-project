@@ -33,49 +33,61 @@ hexagonal_numbers() {
     echo " "
     echo "Specify range"
 
-    read -p 'Start: ' first
-    read -p 'End: ' last
+    START=0
+    END=0
 
-    echo " "
+    # User input verification
+    while true; do
+        read -p 'Start: ' first
+        read -p 'End: ' last
 
-    #  Check negative range
-    if [ $first -lt 0 ] || [ $last -lt 0 ]; then
-        echo "The ranges cannot be negative"
-        return
-    fi
+        echo " "
 
-    # Check end range is greater than start range"
-    if [ $first -gt $last ]; then
-        echo "The start range cannot be greater than the end range"
-        return
-    fi
+        #  Check negative range
+        if [ $first -lt 0 ] || [ $last -lt 0 ]; then
+            echo "The ranges cannot be negative"
+            echo " "
+            continue
+        fi
 
-    local start=$((first+1))
+        # Check end range is greater than start range"
+        if [ $first -gt $last ]; then
+            echo "The start range cannot be greater than the end range"
+            echo " "
+            continue
+        fi
+
+        START=$first
+        END=$last
+
+        break
+    done
+
     local count_odd=0
     local count_even=0
     local sum_odd=0
     local sum_even=0
 
-    while [ $start -lt $last ]; do
-        is_hexagonal_number $start
+    while [ $START -le $END ]; do
+        is_hexagonal_number $START
         local is_hex=$?
 
         if [ $is_hex -eq 0 ]; then
-            is_even $start
+            is_even $START
             local even=$?
 
             if [ $even -eq 0 ]; then
                 ((count_even+=1))
-                ((sum_even+=start))
-                echo "Even: $start"
+                ((sum_even+=START))
+                echo "Even: $START"
             else
                 ((count_odd+=1))
-                ((sum_odd+=start))
-                echo "Odd:  $start"
+                ((sum_odd+=START))
+                echo "Odd:  $START"
             fi
         fi
 
-        ((start+=1))
+        ((START+=1))
     done
 
     echo " "
