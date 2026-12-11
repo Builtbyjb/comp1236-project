@@ -36,7 +36,8 @@ is_hexagonal_number() {
 }
 
 hexagonal_numbers() {
-    # Task 1: Hexagonal Numbers are those denumerating a collection of objects which can be arranged in the form of a regular hexagon.
+    # Task 1: Hexagonal Numbers are those denumerating a collection of objects
+    # which can be arranged in the form of a regular hexagon.
     echo " "
     echo "Hexagonal Numbers"
     echo " "
