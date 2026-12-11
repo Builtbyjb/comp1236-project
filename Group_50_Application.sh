@@ -1,6 +1,6 @@
 
 is_even() {
-   local num=$1
+   local num="$1"
    if [ $((num % 2)) -eq 0 ]; then
        return 0 # true
    else
@@ -8,15 +8,24 @@ is_even() {
    fi
 }
 
+# Checks that an input is a positive whole number
+is_positive_integer() {
+    if [[ "$1" =~ ^[0-9]+$ ]] && [ "$1" -gt 0 ]; then
+        return 0
+    else
+        return 1
+    fi
+}
+
 is_hexagonal_number() {
-    local num=$1
+    local num="$1"
 
     local nth_hex=1
 
     # Calculates all the hexagonal numbers up to the number (num)
     # and checks if an hexagonal number is equal to number (num)
-    while [ $((nth_hex*(2*nth_hex - 1))) -le $num ]; do
-        if [ $((nth_hex*(2*nth_hex - 1))) -eq $num ]; then
+    while [ $((nth_hex*(2*nth_hex - 1))) -le "$num" ]; do
+        if [ $((nth_hex*(2*nth_hex - 1))) -eq "$num" ]; then
             return 0 # true
         fi
 
@@ -43,22 +52,29 @@ hexagonal_numbers() {
 
         echo " "
 
+        # Check for positive whole numbers
+        if ! is_positive_integer "$first" || ! is_positive_integer "$last"; then
+            echo "The start range and end range must be positive whole numbers"
+            echo " "
+            continue
+        fi
+
         #  Check negative range
-        if [ $first -lt 0 ] || [ $last -lt 0 ]; then
+        if [ "$first" -lt 0 ] || [ "$last" -lt 0 ]; then
             echo "The ranges cannot be negative"
             echo " "
             continue
         fi
 
         # Check end range is greater than start range"
-        if [ $first -gt $last ]; then
+        if [ "$first" -gt "$last" ]; then
             echo "The start range cannot be greater than the end range"
             echo " "
             continue
         fi
 
-        START=$first
-        END=$last
+        START="$first"
+        END="$last"
 
         break
     done
@@ -68,15 +84,15 @@ hexagonal_numbers() {
     local sum_odd=0
     local sum_even=0
 
-    while [ $START -le $END ]; do
-        is_hexagonal_number $START
-        local is_hex=$?
+    while [ "$START" -le "$END" ]; do
+        is_hexagonal_number "$START"
+        local is_hex="$?"
 
-        if [ $is_hex -eq 0 ]; then
-            is_even $START
-            local even=$?
+        if [ "$is_hex" -eq 0 ]; then
+            is_even "$START"
+            local even="$?"
 
-            if [ $even -eq 0 ]; then
+            if [ "$even" -eq 0 ]; then
                 ((count_even+=1))
                 ((sum_even+=START))
                 echo "Even: $START"
@@ -97,60 +113,26 @@ hexagonal_numbers() {
     echo "Sum of all even hexagonal numbers: $sum_even"
 }
 
-# Checks that an input is a positive whole number (1, 2, 3 ...)
-# The test fails for letters, decimals and empty input, so those return false too
-is_positive_integer() {
-    if [[ "$1" =~ ^[0-9]+$ ]] && [ "$1" -gt 0 ]; then
-        return 0
-    else
-        return 1
-    fi
-}
 
 # Keeps asking the user until a positive whole number is entered
 NUMBER=0
 read_positive_integer() {
-    local prompt=$1
+    local prompt="$1"
 
     while true; do
         read -p "$prompt" input
 
         is_positive_integer "$input"
-        local is_valid=$?
+        local is_valid="$?"
 
-        if [ $is_valid -eq 0 ]; then
-            NUMBER=$input
+        if [ "$is_valid" -eq 0 ]; then
+            NUMBER="$input"
             return 0
         fi
 
         echo "Invalid input. Please enter a positive whole number."
     done
 }
-
-
-is_nonnegative_integer() {
-    if [[ "$1" =~ ^[0-9]+$ ]]; then
-        return 0
-    else
-        return 1
-    fi
-}
-
-read_nonnegative_integer() {
-    local prompt=$1
-
-    while true; do
-        read -p "$prompt" input
-
-        if is_nonnegative_integer "$input"; then
-            NUMBER=$input
-            return 0
-        fi
-
-        echo "Invalid input. Please enter a non-negative whole number."
-    done
-}
-
 
 square_numbers() {
     # Task 2: Square numbers in odd positions, and sums of two consecutive square numbers
@@ -159,21 +141,21 @@ square_numbers() {
     echo " "
 
     read_positive_integer 'Enter starting position: '
-    local start=$NUMBER
+    local start="$NUMBER"
     read_positive_integer 'How many square numbers to print: '
-    local how_many=$NUMBER
+    local how_many="$NUMBER"
     read_positive_integer 'Enter positive integer x: '
-    local x=$NUMBER
+    local x="$NUMBER"
     read_positive_integer 'Enter maximum value for sums of consecutive squares: '
-    local max=$NUMBER
+    local max="$NUMBER"
 
 
-    local position=$start
+    local position="$start"
 
     # Only odd positions are printed, so an even start moves to the next position
-    is_even $position
-    local even=$?
-    if [ $even -eq 0 ]; then
+    is_even "$position"
+    local even="$?"
+    if [ "$even" -eq 0 ]; then
         ((position+=1))
         echo " "
         echo "Position $start is even, starting from position $position"
@@ -185,7 +167,7 @@ square_numbers() {
     local printed=0
     local factor_count=0
 
-    while [ $printed -lt $how_many ]; do
+    while [ "$printed" -lt "$how_many" ]; do
         local square=$((position * position))
 
         if [ $((x % square)) -eq 0 ]; then
@@ -211,7 +193,7 @@ square_numbers() {
     local next=$((n + 1))
     local sum=$((n * n + next * next))
 
-    while [ $sum -le $max ]; do
+    while [ "$sum" -le "$max" ]; do
         echo "$sum = $((n * n)) + $((next * next))  (square number $n + square number $next)"
         ((sum_count+=1))
 
@@ -230,21 +212,21 @@ quadratic_sequence() {
     echo "Quadratic Sequence"
     echo " "
 
-    read_nonnegative_integer 'Enter a: '
-    local a=$NUMBER
+    read_positive_integer 'Enter a: '
+    local a="$NUMBER"
 
-    read_nonnegative_integer 'Enter b: '
-    local b=$NUMBER
+    read_positive_integer 'Enter b: '
+    local b="$NUMBER"
 
-    read_nonnegative_integer 'Enter c: '
-    local c=$NUMBER
+    read_positive_integer 'Enter c: '
+    local c="$NUMBER"
 
     read_positive_integer 'Enter starting position (n1): '
-    local n1=$NUMBER
+    local n1="$NUMBER"
 
     while true; do
         read_positive_integer 'Enter ending position (n2): '
-        local n2=$NUMBER
+        local n2="$NUMBER"
 
         if [ "$n2" -ge "$n1" ]; then
             break
@@ -254,9 +236,9 @@ quadratic_sequence() {
     done
 
     read_positive_integer 'Enter positive integer x: '
-    local x=$NUMBER
+    local x="$NUMBER"
 
-    local n=$n1
+    local n="$n1"
     local sum=0
     local prime_count=0
     local first=0
@@ -265,25 +247,25 @@ quadratic_sequence() {
     echo " "
     echo "Sequence:"
 
-    while [ $n -le $n2 ]; do
+    while [ "$n" -le "$n2" ]; do
         local term=$((a*n*n + b*n + c))
 
         echo "Position $n: $term"
 
-        if [ $n -eq $n1 ]; then
-            first=$term
+        if [ "$n" -eq "$n1" ]; then
+            first="$term"
         fi
 
-        last=$term
+        last="$term"
         sum=$((sum + term))
 
-        if [ $term -lt 2 ]; then
+        if [ "$term" -lt 2 ]; then
             echo "$term is not prime"
         else
             local d=2
             local prime=1
 
-            while [ $d -lt $term ]; do
+            while [ "$d" -lt "$term" ]; do
                 if [ $((term % d)) -eq 0 ]; then
                     prime=0
                     break
@@ -292,7 +274,7 @@ quadratic_sequence() {
                 d=$((d + 1))
             done
 
-            if [ $prime -eq 1 ]; then
+            if [ "$prime" -eq 1 ]; then
                 echo "$term is prime"
                 prime_count=$((prime_count + 1))
             else
@@ -334,7 +316,7 @@ display_task_choices() {
 # Checks if the users task input is a valid task
 validate_task() {
     local TASK_CHOICES=("H" "h" "S" "s" "Q" "q")
-    local task=$1
+    local task="$1"
 
     for i in "${TASK_CHOICES[@]}"; do
         if [ "$task" = "$i" ]; then
@@ -356,10 +338,10 @@ get_task_choice() {
             exit 0
         fi
 
-        validate_task $task
-        local is_valid=$?
+        validate_task "$task"
+        local is_valid="$?"
 
-        if [ $is_valid -eq 1 ]; then
+        if [ "$is_valid" -eq 1 ]; then
             echo " "
             echo "Invalid Choice"
             display_task_choices
@@ -383,10 +365,10 @@ verify() {
         if [ "$pswd" = "$password" ]; then
             return 0 # true
         else
-            if [ $password_attempts -eq 2 ]; then
+            if [ "$password_attempts" -eq 2 ]; then
                 echo "You have only one attempt left"
                 continue
-            elif [ $password_attempts -eq 3 ]; then
+            elif [ "$password_attempts" -eq 3 ]; then
                 echo "You are out of attempts"
                 return 1 # false
             fi
@@ -397,9 +379,9 @@ verify() {
 
 main() {
     verify
-    local is_verified=$?
+    local is_verified="$?"
 
-    if [ $is_verified -eq 1 ]; then
+    if [ "$is_verified" -eq 1 ]; then
         echo "User verification failed"
         exit 0
     fi
@@ -416,6 +398,7 @@ main() {
         fi
 
         while true; do
+            echo " "
             read -p 'Would you like to continue with another task? Y/N: ' continue_task
 
             if [ "$continue_task" = "Y" ] || [ "$continue_task" = "y" ]; then
@@ -425,7 +408,7 @@ main() {
             elif [ "$continue_task" = "N" ] || [ "$continue_task" = "n" ]; then
                 exit 0
             else
-                echo "Invalid response. Try again."
+                echo "Invalid response. Try again"
             fi
         done
     done
