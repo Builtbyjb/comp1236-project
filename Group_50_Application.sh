@@ -88,10 +88,10 @@ hexagonal_numbers() {
 # Checks that an input is a positive whole number (1, 2, 3 ...)
 # The test fails for letters, decimals and empty input, so those return false too
 is_positive_integer() {
-    if [ "$1" -gt 0 ] 2>/dev/null; then
-        return 0 # true
+    if [[ "$1" =~ ^[0-9]+$ ]] && [ "$1" -gt 0 ]; then
+        return 0
     else
-        return 1 # false
+        return 1
     fi
 }
 
@@ -103,7 +103,7 @@ read_positive_integer() {
     while true; do
         read -p "$prompt" input
 
-        is_positive_integer $input
+        is_positive_integer "$input"
         local is_valid=$?
 
         if [ $is_valid -eq 0 ]; then
@@ -114,6 +114,31 @@ read_positive_integer() {
         echo "Invalid input. Please enter a positive whole number."
     done
 }
+
+
+is_nonnegative_integer() {
+    if [[ "$1" =~ ^[0-9]+$ ]]; then
+        return 0
+    else
+        return 1
+    fi
+}
+
+read_nonnegative_integer() {
+    local prompt=$1
+
+    while true; do
+        read -p "$prompt" input
+
+        if is_nonnegative_integer "$input"; then
+            NUMBER=$input
+            return 0
+        fi
+
+        echo "Invalid input. Please enter a non-negative whole number."
+    done
+}
+
 
 square_numbers() {
     # Task 2: Square numbers in odd positions, and sums of two consecutive square numbers
@@ -187,17 +212,37 @@ square_numbers() {
     echo "Total numbers found: $sum_count"
 }
 
+
 quadratic_sequence() {
     echo " "
     echo "Quadratic Sequence"
     echo " "
 
-    read -p 'Enter a: ' a
-    read -p 'Enter b: ' b
-    read -p 'Enter c: ' c
-    read -p 'Enter starting position (n1): ' n1
-    read -p 'Enter ending position (n2): ' n2
-    read -p 'Enter positive integer x: ' x
+    read_nonnegative_integer 'Enter a: '
+    local a=$NUMBER
+
+    read_nonnegative_integer 'Enter b: '
+    local b=$NUMBER
+
+    read_nonnegative_integer 'Enter c: '
+    local c=$NUMBER
+
+    read_positive_integer 'Enter starting position (n1): '
+    local n1=$NUMBER
+
+    while true; do
+        read_positive_integer 'Enter ending position (n2): '
+        local n2=$NUMBER
+
+        if [ "$n2" -ge "$n1" ]; then
+            break
+        fi
+
+        echo "Invalid input. Ending position must be greater than or equal to starting position."
+    done
+
+    read_positive_integer 'Enter positive integer x: '
+    local x=$NUMBER
 
     local n=$n1
     local sum=0
@@ -319,7 +364,7 @@ verify() {
     local password="k99"
     local password_attempts=0
 
-    while [ $max_attempts -ge $password_attempts ]; do
+    while [ "$password_attempts" -lt "$max_attempts" ]; do
         read -p 'Enter Password: ' pswd
         ((password_attempts+=1))
 
@@ -337,16 +382,18 @@ verify() {
     done
 }
 
+
 main() {
     verify
     local is_verified=$?
+
     if [ $is_verified -eq 1 ]; then
         echo "User verification failed"
         exit 0
     fi
 
     while true; do
-         get_task_choice
+        get_task_choice
 
         if [ "$TASK" = "H" ] || [ "$TASK" = "h" ]; then
             hexagonal_numbers
@@ -356,18 +403,19 @@ main() {
             quadratic_sequence
         fi
 
-        echo " "
-        read -p 'Would you like to continue with another task? Y/N: ' continue_task
-        if [ "$continue_task" = "Y" ] || [ "$continue_task" = "y" ]; then
-            echo " "
-            echo "Select another task"
-            continue
-        elif [ "$continue_task" = "N" ] || [ "$continue_task" = "n" ]; then
-            exit 0
-        else
-            echo "Invalid response"
-            exit 1
-        fi
+        while true; do
+            read -p 'Would you like to continue with another task? Y/N: ' continue_task
+
+            if [ "$continue_task" = "Y" ] || [ "$continue_task" = "y" ]; then
+                echo " "
+                echo "Select another task"
+                break
+            elif [ "$continue_task" = "N" ] || [ "$continue_task" = "n" ]; then
+                exit 0
+            else
+                echo "Invalid response. Try again."
+            fi
+        done
     done
 }
 
