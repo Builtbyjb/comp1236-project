@@ -115,7 +115,7 @@ hexagonal_numbers() {
 }
 
 
-# Keeps asking the user until a positive whole number is entered
+
 NUMBER=0
 read_positive_integer() {
     local prompt="$1"
@@ -135,6 +135,21 @@ read_positive_integer() {
     done
 }
 
+read_nonnegative_integer() {
+    local prompt="$1"
+
+    while true; do
+        read -p "$prompt" input
+
+        if [[ "$input" =~ ^[0-9]+$ ]]; then
+            NUMBER="$input"
+            return 0
+        fi
+
+        echo "Invalid input. Please enter a non-negative whole number."
+    done
+}
+
 square_numbers() {
     # Task 2: Square numbers in odd positions, and sums of two consecutive square numbers
     echo " "
@@ -143,10 +158,13 @@ square_numbers() {
 
     read_positive_integer 'Enter starting position: '
     local start="$NUMBER"
+
     read_positive_integer 'How many square numbers to print: '
     local how_many="$NUMBER"
+
     read_positive_integer 'Enter positive integer x: '
     local x="$NUMBER"
+
     read_positive_integer 'Enter maximum value for sums of consecutive squares: '
     local max="$NUMBER"
 
@@ -213,13 +231,13 @@ quadratic_sequence() {
     echo "Quadratic Sequence"
     echo " "
 
-    read_positive_integer 'Enter a: '
+    read_nonnegative_integer 'Enter a: '
     local a="$NUMBER"
 
-    read_positive_integer 'Enter b: '
+    read_nonnegative_integer 'Enter b: '
     local b="$NUMBER"
 
-    read_positive_integer 'Enter c: '
+    read_nonnegative_integer 'Enter c: '
     local c="$NUMBER"
 
     read_positive_integer 'Enter starting position (n1): '
