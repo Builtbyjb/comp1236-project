@@ -250,9 +250,6 @@ quadratic_sequence() {
     local first=0
     local last=0
 
-    # Keep the rest of your existing calculation code here.
-
-
     echo " "
     echo "Sequence:"
 
